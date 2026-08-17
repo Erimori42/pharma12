@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Pharmatalks — practical pharmaceutical learning, technical guides and career-ready resources." />
+  <meta name="theme-color" content="#071A3A" />
+  <title>Pharmatalks — Learn Pharma. Build Your Career.</title>
+  <style>
+    :root{
+      --navy:#0D3573;
+      --navy-950:#06152E;
+      --navy-900:#071A3A;
+      --navy-800:#0B2958;
+      --cyan:#24A3D7;
+      --cyan-100:#E9F8FF;
+      --red:#ED1C24;
+      --white:#FFFFFF;
+      --ice:#F2F8FC;
+      --ink:#182642;
+      --muted:#6B7A91;
+      --line:rgba(13,53,115,.13);
+      --shadow:0 24px 70px rgba(5,26,59,.15);
+      --shadow-soft:0 12px 34px rgba(5,26,59,.09);
+      --radius-xl:30px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:var(--white);
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,a{touch-action:manipulation}
+    .container{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+
+    .skip-link{
+      position:absolute;left:14px;top:-60px;background:#fff;color:var(--navy-950);
+      padding:10px 14px;border-radius:10px;z-index:9999;font-weight:800;
+    }
+    .skip-link:focus{top:14px}
+    :focus-visible{outline:3px solid #5DCCF7;outline-offset:4px;border-radius:8px}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.86);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(13,53,115,.08);
+    }
+    .nav{
+      height:78px;display:flex;align-items:center;justify-content:space-between;gap:26px;
+    }
+    .brand{display:flex;align-items:center;min-width:190px}
+    .brand img{width:205px;height:auto}
+    .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:750;color:#34445E}
+    .nav-links a{position:relative}
+    .nav-links a:after{
+      content:"";position:absolute;left:0;bottom:-7px;width:100%;height:2px;background:var(--cyan);
+      transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+    }
+    .nav-links a:hover:after{transform:scaleX(1)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      border-radius:13px;padding:12px 16px;font-weight:800;font-size:14px;
+      border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--red);color:#fff;box-shadow:0 9px 26px rgba(237,28,36,.24)}
+    .btn-secondary{background:#fff;border-color:rgba(255,255,255,.26);color:#fff;background:rgba(255,255,255,.10)}
+    .btn-light{background:#fff;color:var(--navy);box-shadow:var(--shadow-soft)}
+    .mobile-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+
+    .hero{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 20%,rgba(36,163,215,.24),transparent 26%),
+        radial-gradient(circle at 12% 82%,rgba(237,28,36,.13),transparent 30%),
+        linear-gradient(135deg,var(--navy-950),var(--navy-800));
+      color:#fff;padding:72px 0 84px;
+    }
+    .hero:before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+      background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+      background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 75%);
+    }
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:900;
+      letter-spacing:.14em;text-transform:uppercase;color:#BEEBFF;margin-bottom:20px;
+    }
+    .eyebrow .dot{width:8px;height:8px;border-radius:99px;background:var(--red);box-shadow:0 0 0 5px rgba(237,28,36,.14)}
+    h1{font-size:clamp(46px,6vw,78px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;max-width:760px}
+    h1 .accent{color:#68D2FA}
+    .hero-copy{font-size:18px;color:#D9E7F5;max-width:650px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+    .hero-meta{display:flex;gap:22px;flex-wrap:wrap}
+    .meta-item{display:flex;align-items:center;gap:10px;color:#C7D7E9;font-size:13px;font-weight:700}
+    .meta-icon{
+      width:28px;height:28px;border:1px solid rgba(255,255,255,.15);border-radius:9px;
+      display:grid;place-items:center;background:rgba(255,255,255,.06);
+    }
+    .meta-icon svg{width:15px;height:15px}
+
+    .visual{position:relative;min-height:550px}
+    .hero-card{
+      position:absolute;inset:24px 6px 20px 66px;border-radius:32px;overflow:hidden;
+      box-shadow:0 34px 90px rgba(0,0,0,.33);border:1px solid rgba(255,255,255,.16);
+    }
+    .hero-card img{width:100%;height:100%;object-fit:cover}
+    .hero-card:after{
+      content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,17,38,.7),transparent 56%);
+    }
+    .glass-stat{
+      position:absolute;z-index:3;left:0;bottom:54px;width:210px;padding:17px 18px;
+      border-radius:18px;background:rgba(255,255,255,.91);color:var(--ink);
+      box-shadow:var(--shadow);backdrop-filter:blur(14px)
+    }
+    .glass-stat strong{display:block;font-size:26px;color:var(--navy);line-height:1}
+    .glass-stat span{font-size:12px;color:var(--muted);font-weight:750}
+    .floating-tag{
+      position:absolute;right:0;top:0;z-index:4;padding:12px 14px;border-radius:15px;
+      background:var(--red);font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+      box-shadow:0 16px 34px rgba(237,28,36,.25)
+    }
+    .topic-strip{
+      position:absolute;z-index:4;right:18px;bottom:36px;display:flex;gap:8px;flex-wrap:wrap;max-width:350px;justify-content:flex-end;
+    }
+    .topic-strip span{
+      font-size:11px;font-weight:850;background:rgba(6,21,46,.72);border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(10px);padding:8px 10px;border-radius:999px;color:#F2FAFF;
+    }
+
+    section{padding:88px 0}
+    .section-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:900;margin-bottom:12px}
+    .section-title{font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;margin:0;color:var(--navy-950)}
+    .section-copy{font-size:17px;color:var(--muted);max-width:650px;margin:18px 0 0}
+    .section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:34px}
+
+    .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quick-card{
+      position:relative;padding:26px;border:1px solid var(--line);border-radius:var(--radius-lg);
+      background:#fff;overflow:hidden;box-shadow:0 4px 18px rgba(13,53,115,.035);min-height:210px;
+      transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+    }
+    .quick-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft);border-color:rgba(36,163,215,.32)}
+    .quick-card .icon{
+      width:50px;height:50px;border-radius:15px;background:var(--cyan-100);color:var(--navy);
+      display:grid;place-items:center;margin-bottom:22px;
+    }
+    .quick-card .icon svg{width:24px;height:24px}
+    .quick-card h3{margin:0 0 8px;font-size:20px;color:var(--navy-950)}
+    .quick-card p{margin:0;color:var(--muted);font-size:14px;max-width:300px}
+    .arrow{
+      position:absolute;right:22px;bottom:22px;width:36px;height:36px;border-radius:11px;
+      display:grid;place-items:center;background:var(--ice);color:var(--navy);
+    }
+
+    .learning{background:var(--ice)}
+    .bento{
+      display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:310px 260px;gap:18px;
+    }
+    .bento-card{
+      position:relative;border-radius:var(--radius-xl);overflow:hidden;min-height:220px;
+      background:var(--navy-900);box-shadow:var(--shadow-soft)
+    }
+    .bento-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+    .bento-card:hover img{transform:scale(1.035)}
+    .bento-card:after{
+      content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,20,45,.93),rgba(5,20,45,.08) 66%);
+    }
+    .bento-large{grid-row:1 / span 2}
+    .bento-content{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;color:#fff}
+    .pill{
+      display:inline-flex;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.18);font-size:11px;font-weight:850;margin-bottom:10px;
+    }
+    .bento-content h3{font-size:27px;line-height:1.08;margin:0 0 8px;letter-spacing:-.025em}
+    .bento-content p{margin:0;color:#D6E4F1;font-size:13px;max-width:480px}
+    .bento-small.alt{background:linear-gradient(135deg,var(--navy),#146AA5)}
+    .bento-small.alt:after{background:linear-gradient(135deg,rgba(7,26,58,.86),rgba(36,163,215,.22))}
+    .bento-small.alt .bento-content{top:26px;bottom:auto}
+    .data-bars{position:absolute;z-index:2;right:26px;bottom:30px;display:flex;align-items:end;gap:7px;height:90px}
+    .data-bars i{display:block;width:18px;background:rgba(255,255,255,.82);border-radius:7px 7px 3px 3px}
+    .data-bars i:nth-child(1){height:34%}.data-bars i:nth-child(2){height:58%}.data-bars i:nth-child(3){height:44%}.data-bars i:nth-child(4){height:84%}.data-bars i:nth-child(5){height:69%}
+
+    .path-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+    .path-photo{position:relative}
+    .path-photo img{width:100%;aspect-ratio:1.03/1;object-fit:cover;border-radius:30px;box-shadow:var(--shadow)}
+    .path-photo:before{
+      content:"";position:absolute;width:120px;height:120px;border-radius:24px;background:var(--red);
+      left:-22px;bottom:-22px;z-index:-1;
+    }
+    .steps{display:grid;gap:14px;margin-top:30px}
+    .step{
+      display:grid;grid-template-columns:48px 1fr;gap:16px;padding:17px;border-radius:18px;border:1px solid var(--line);background:#fff;
+    }
+    .step-num{
+      width:48px;height:48px;border-radius:15px;background:var(--navy-950);color:#fff;display:grid;place-items:center;font-weight:900;
+    }
+    .step h4{margin:2px 0 4px;font-size:17px;color:var(--navy-950)}
+    .step p{margin:0;color:var(--muted);font-size:13px}
+
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .resource{
+      border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .resource:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft)}
+    .resource-media{position:relative;height:200px;overflow:hidden;background:var(--ice)}
+    .resource-media img{width:100%;height:100%;object-fit:cover}
+    .resource-body{padding:21px}
+    .resource-meta{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+    .resource h3{margin:10px 0 8px;font-size:20px;line-height:1.18;color:var(--navy-950)}
+    .resource p{margin:0;color:var(--muted);font-size:13px}
+    .resource-link{display:inline-flex;gap:7px;align-items:center;margin-top:17px;color:var(--navy);font-weight:850;font-size:13px}
+
+    .cta-wrap{
+      background:
+        radial-gradient(circle at 88% 20%,rgba(36,163,215,.30),transparent 28%),
+        linear-gradient(125deg,var(--navy-950),var(--navy));
+      border-radius:34px;color:#fff;padding:52px;position:relative;overflow:hidden;
+    }
+    .cta-wrap:after{
+      content:"";position:absolute;right:-70px;bottom:-110px;width:320px;height:320px;border:70px solid rgba(255,255,255,.05);border-radius:50%;
+    }
+    .cta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;z-index:2}
+    .cta-wrap h2{font-size:clamp(34px,4vw,50px);line-height:1.04;margin:0 0 14px;letter-spacing:-.035em}
+    .cta-wrap p{margin:0;color:#D8E8F5;max-width:620px}
+    .cta-actions{display:flex;justify-content:flex-end;gap:11px;flex-wrap:wrap}
+
+    footer{background:#06152E;color:#C8D6E7;padding:48px 0 28px;margin-top:88px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,.7fr);gap:36px}
+    .footer-brand img{width:190px;margin-bottom:16px}
+    .footer-brand p{font-size:13px;color:#8FA4BE;max-width:330px}
+    .footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#fff;margin:0 0 13px}
+    .footer-col a{display:block;font-size:13px;color:#AFC0D3;padding:5px 0}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:20px;
+      display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:#7188A3;
+    }
+
+    @media (max-width:980px){
+      .nav-links{display:none}
+      .mobile-toggle{display:grid;place-items:center}
+      .hero{padding-top:54px}
+      .hero-grid,.path-grid,.cta-grid{grid-template-columns:1fr}
+      .visual{min-height:470px}
+      .hero-card{left:36px}
+      .quick-grid,.resource-grid{grid-template-columns:1fr 1fr}
+      .bento{grid-template-columns:1fr;grid-template-rows:420px 260px 260px}
+      .bento-large{grid-row:auto}
+      .cta-actions{justify-content:flex-start}
+      .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+      .footer-col:last-child{display:none}
+    }
+    @media (max-width:680px){
+      .container{width:min(calc(100% - 26px),var(--max))}
+      .nav{height:70px}.brand img{width:174px}.nav-actions .btn{display:none}
+      .hero{padding:46px 0 60px}.hero-grid{gap:32px}
+      h1{font-size:48px}.hero-copy{font-size:16px}
+      .visual{min-height:380px}
+      .hero-card{inset:14px 0 15px 24px;border-radius:24px}
+      .glass-stat{left:0;bottom:32px;width:185px}.floating-tag{right:4px}
+      .topic-strip{display:none}
+      section{padding:66px 0}
+      .section-head{display:block}.section-copy{font-size:15px}
+      .quick-grid,.resource-grid{grid-template-columns:1fr}
+      .bento{grid-template-rows:370px 245px 245px}
+      .path-grid{gap:34px}
+      .cta-wrap{padding:34px 26px;border-radius:25px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .footer-brand{grid-column:1/-1}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#" aria-label="Pharmatalks home">
+      <img src="assets/pharmatalks-logo.png" alt="Pharmatalks" />
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#learn">Learn</a>
+      <a href="#resources">Guides</a>
+      <a href="#career">Career</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/@pharmatalks6885" target="_blank" rel="noopener">Watch Free</a>
+      <button class="mobile-toggle" aria-label="Open menu" id="menuBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Practical pharmaceutical learning</div>
+        <h1>Learn Pharma.<br><span class="accent">Build Your Career.</span></h1>
+        <p class="hero-copy">
+          Clear, practical learning for pharmaceutical professionals — from GMP, validation and cleanrooms
+          to analytical science, QA/QC and career growth.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#learn">
+            Explore Learning
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/@pharmatalks6885" target="_blank" rel="noopener">
+            Free Masterclasses
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span class="meta-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m9 10 6 2-6 2z"/></svg>
+            </span>
+            Video learning
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            </span>
+            Practical guides
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 17V9l5-4 5 4v8"/><path d="M10 17v-5h4v5"/></svg>
+            </span>
+            Career-focused
+          </div>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="Pharmaceutical cleanroom learning visual">
+        <div class="hero-card">
+          <img src="assets/hero-cleanroom.webp" alt="Pharmaceutical cleanroom manufacturing environment" />
+        </div>
+        <div class="floating-tag">Industry-ready skills</div>
+        <div class="glass-stat">
+          <strong>GMP → Career</strong>
+          <span>Technical knowledge translated into practical workplace confidence.</span>
+        </div>
+        <div class="topic-strip" aria-hidden="true">
+          <span>GMP</span><span>HPLC</span><span>Cleanroom</span><span>Validation</span><span>QA/QC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Start here</div>
+          <h2 class="section-title">Everything you need to learn smarter.</h2>
+        </div>
+        <p class="section-copy">Fast entry points for professionals who want useful pharmaceutical knowledge without getting lost in theory.</p>
+      </div>
+
+      <div class="quick-grid">
+        <a class="quick-card" href="https://www.youtube.com/@pharmatalks6885" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m10 9 5 3-5 3z"/></svg>
+          </div>
+          <h3>Free Courses</h3>
+          <p>Structured video learning for GMP, validation, cleanroom, HPLC, water systems and more.</p>
+          <span class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="quick-card" href="#resources">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+          </div>
+          <h3>Technical Guides</h3>
+          <p>Practical checklists, explainers and reference-focused resources built for real pharma work.</p>
+          <span class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="quick-card" href="#career">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2M4 12h16"/></svg>
+          </div>
+          <h3>Career Hub</h3>
+          <p>Interview preparation, role maps and job-ready learning paths for QA, QC, validation and sterile manufacturing.</p>
+          <span class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="learning">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Featured learning</div>
+          <h2 class="section-title">Technical topics, designed visually.</h2>
+        </div>
+        <p class="section-copy">A bento-style learning surface that puts the most valuable pharmaceutical domains one click away.</p>
+      </div>
+
+      <div class="bento">
+        <a class="bento-card bento-large" href="#resources">
+          <img src="assets/cleanroom-process.webp" alt="Cleanroom production process" />
+          <div class="bento-content">
+            <span class="pill">Cleanroom & Sterile</span>
+            <h3>From airflow to contamination control.</h3>
+            <p>Understand cleanroom grades, HEPA filtration, HVAC, environmental monitoring, aseptic processing and Annex 1 concepts.</p>
+          </div>
+        </a>
+
+        <a class="bento-card bento-small" href="#resources">
+          <img src="assets/cleanroom-team.webp" alt="Scientists working in protective cleanroom suits" />
+          <div class="bento-content">
+            <span class="pill">GMP & Quality</span>
+            <h3>Build compliance confidence.</h3>
+            <p>Documentation, deviations, CAPA, qualification, validation and inspection readiness.</p>
+          </div>
+        </a>
+
+        <a class="bento-card bento-small alt" href="#resources">
+          <div class="bento-content">
+            <span class="pill">Analytical Science</span>
+            <h3>HPLC, method validation & troubleshooting.</h3>
+            <p>Turn complex analytical concepts into practical workflows and decisions.</p>
+          </div>
+          <div class="data-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="container path-grid">
+      <div class="path-photo">
+        <img src="assets/cleanroom-team.webp" alt="Pharmaceutical professionals collaborating in a cleanroom" />
+      </div>
+      <div>
+        <div class="section-kicker">Career path</div>
+        <h2 class="section-title">From “I know the topic” to “I can do the job.”</h2>
+        <p class="section-copy">A homepage flow that connects learning directly to real workplace skills and interview readiness.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div><h4>Learn the core concept</h4><p>Short, visual explanations built around pharma practice and key guidelines.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div><h4>Apply it to a scenario</h4><p>Challenges, checklists and troubleshooting examples create practical recall.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div><h4>Use it in your career</h4><p>Role-based interview questions, CV evidence and job-readiness paths connect learning to hiring.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Resource library</div>
+          <h2 class="section-title">Made for people who work in pharma.</h2>
+        </div>
+        <p class="section-copy">Use these as homepage cards for your latest high-value guides, courses or downloadable resources.</p>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource">
+          <div class="resource-media"><img src="assets/hero-cleanroom.webp" alt="Cleanroom environment" /></div>
+          <div class="resource-body">
+            <div class="resource-meta">Guide · Cleanroom</div>
+            <h3>Cleanroom Fundamentals</h3>
+            <p>Grades, air filtration, pressure cascade, recovery and contamination-control essentials.</p>
+            <a class="resource-link" href="#">Explore guide <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="resource">
+          <div class="resource-media"><img src="assets/cleanroom-process.webp" alt="Pharmaceutical manufacturing process" /></div>
+          <div class="resource-body">
+            <div class="resource-meta">Course · Validation</div>
+            <h3>Qualification & Validation</h3>
+            <p>Understand IQ, OQ, PQ, acceptance criteria and lifecycle thinking with practical examples.</p>
+            <a class="resource-link" href="#">Start learning <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="resource">
+          <div class="resource-media"><img src="assets/cleanroom-team.webp" alt="Pharmaceutical team in cleanroom" /></div>
+          <div class="resource-body">
+            <div class="resource-meta">Career · QA/QC</div>
+            <h3>Interview Readiness</h3>
+            <p>Technical questions, practical scenarios and evidence-based preparation for pharmaceutical roles.</p>
+            <a class="resource-link" href="#">Prepare now <span>→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="cta-wrap">
+        <div class="cta-grid">
+          <div>
+            <div class="eyebrow" style="margin-bottom:13px"><span class="dot"></span> Pharmatalks learning ecosystem</div>
+            <h2>Practical knowledge. Clear visuals. Stronger careers.</h2>
+            <p>Use this homepage as the central entry point for your courses, downloadable guides, technical content and career resources.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://www.youtube.com/@pharmatalks6885" target="_blank" rel="noopener">Visit YouTube</a>
+            <a class="btn btn-light" href="#learn">Explore Topics</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/pharmatalks-logo.png" alt="Pharmatalks" />
+        <p>Practical pharmaceutical education for technical growth, compliance confidence and stronger careers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#learn">Free Courses</a>
+        <a href="#resources">Guides</a>
+        <a href="#resources">Validation</a>
+        <a href="#resources">Cleanroom</a>
+      </div>
+      <div class="footer-col">
+        <h4>Career</h4>
+        <a href="#career">Role Paths</a>
+        <a href="#career">Interview Prep</a>
+        <a href="#career">QA / QC</a>
+        <a href="#career">CQV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.youtube.com/@pharmatalks6885" target="_blank" rel="noopener">YouTube</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Pharmatalks. Prototype homepage.</span>
+      <span>Photo credits: Unsplash contributors TECNIC Bioprocess Solutions and Shanjir H / Photo4life AU.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('menuBtn');
+  btn?.addEventListener('click', () => {
+    const nav = document.querySelector('.nav-links');
+    if (!nav) return;
+    const open = nav.dataset.open === 'true';
+    nav.dataset.open = String(!open);
+    nav.style.display = open ? '' : 'flex';
+    if (!open) {
+      nav.style.position = 'absolute';
+      nav.style.top = '69px';
+      nav.style.left = '13px';
+      nav.style.right = '13px';
+      nav.style.flexDirection = 'column';
+      nav.style.alignItems = 'stretch';
+      nav.style.gap = '0';
+      nav.style.padding = '14px';
+      nav.style.background = '#fff';
+      nav.style.border = '1px solid rgba(13,53,115,.13)';
+      nav.style.borderRadius = '16px';
+      nav.style.boxShadow = '0 18px 50px rgba(5,26,59,.16)';
+    }
+  });
+</script>
+</body>
+</html>
